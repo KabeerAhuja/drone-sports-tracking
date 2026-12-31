@@ -1,0 +1,9 @@
+path: ./dataset
+train: images/train
+val: images/val
+
+names:
+  0: field_landmarks
+
+# 7 keypoints per instance: [x, y, visible]
+kpt_shape: [7, 3]

@@ -1,0 +1,13 @@
+# Core. Everything below this line the colour detector does not need.
+opencv-python>=4.9
+numpy>=1.26
+
+# YOLO ball detection (yolo_detector.py). Weights download on first run --
+# do that at home, not at the field.
+ultralytics>=8.3
+torch>=2.4
+torchvision
+
+# SAM 2 is installed separately; see README step 2. It is not in the live
+# path and, on reflection, is the wrong tool here -- it segments what you
+# point it at, it does not know what a soccer ball is.

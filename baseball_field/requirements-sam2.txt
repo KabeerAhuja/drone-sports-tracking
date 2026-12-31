@@ -1,0 +1,10 @@
+# Optional dependencies for sam2_tracker.py (SAM2 landmark tracking / auto-cropping).
+# SAM2 requires torch >= 2.5.1, so upgrade torch first if you're on an older build.
+#
+#   pip install -U torch torchvision
+#   pip install -r requirements-sam2.txt
+#
+# SAM2 itself installs from GitHub (not on PyPI):
+sam2 @ git+https://github.com/facebookresearch/sam2.git
+torch>=2.5.1
+torchvision

@@ -1,0 +1,36 @@
+# MediaMTX for ball-follow. Runs on the LAPTOP, not the phone.
+# The phone publishes to  http://<this-mac-ip>:8889/<drone_name>/whip
+# and we read the same stream from rtsp://127.0.0.1:8554/<drone_name>.
+
+logLevel: info
+logDestinations: [stdout]
+
+api: yes
+apiAddress: :9997
+apiAllowOrigins: ['*']
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigins: ['*']
+webrtcIPsFromInterfaces: yes
+webrtcLocalUDPAddress: :8189
+# No STUN. Phone and laptop are on the same wifi; going out to Google for a
+# reflexive candidate only adds a second of setup and a dependency on the
+# field having internet, which a soccer field usually does not.
+webrtcICEServers2: []
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+hls: no
+rtmp: no
+srt: no
+
+pathDefaults:
+  # Keep the buffer short. This is a control loop: a smooth picture that is
+  # 800 ms old is worse than a rough one that is 150 ms old.
+  rtspRangeType: clock
+
+paths:
+  all_others:

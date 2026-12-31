@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.DS_Store
+*.pt
+*.mp4
+*.MP4
+*.mkv
+*.key
+.env*
+local.properties
+clips/
+logs/
+runs/
+dataset/
